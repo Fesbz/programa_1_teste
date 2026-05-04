@@ -1,17 +1,17 @@
 [
   {
-    "name": "Estudar JavaScript",
+    "name": "Estudar JS",
     "status": "Em andamento",
-    "createdAt": "2026-04-29T19:17:22.421Z"
+    "createdAt": "2026-05-04T13:21:09.587Z"
   },
   {
-    "name": "Amor",
+    "name": "Aprender utilizar cursor",
     "status": "Em andamento",
-    "createdAt": "2026-04-29T22:41:39.358Z"
+    "createdAt": "2026-05-04T13:21:36.962Z"
   },
   {
-    "name": "Levar cachorro",
-    "status": "Concluída",
-    "createdAt": "2026-04-30T12:25:41.157Z"
+    "name": "Estudar Type Script",
+    "status": "Em andamento",
+    "createdAt": "2026-05-04T13:57:06.814Z"
   }
 ]

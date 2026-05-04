@@ -1,4 +1,4 @@
-import { isCancel, select } from "@clack/prompts";
+import { isCancel, log, select } from "@clack/prompts";
 import { taskManager } from "../manager/tasks.js";
 import { mainMenu } from "./main.js";
 import chalk from "chalk";
