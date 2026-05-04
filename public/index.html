@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Gerenciador de tarefas MEGAVALE — criar, listar e atualizar tarefas" />
+    <title>Tarefas — MEGAVALE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="site-header__stripe" aria-hidden="true"></div>
+      <div class="site-header__inner">
+        <div class="site-brand">
+          <img
+            class="site-brand__logo"
+            src="/images/logo-megavale.png"
+            alt="MEGAVALE Transporte e Logística"
+            width="320"
+            loading="lazy"
+          />
+          <div class="site-brand__divider" aria-hidden="true"></div>
+          <div class="site-brand__caption">
+            <h1 class="site-app-heading">Painel de tarefas</h1>
+            <p class="site-tagline">
+              Gestão sincronizada com o mesmo arquivo <span class="site-tagline__mono">tasks.json</span> do programa de
+              terminal
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="layout">
+      <section class="panel panel--accent" aria-labelledby="nova-tarefa-titulo">
+        <h2 id="nova-tarefa-titulo" class="panel__title">Nova tarefa</h2>
+        <form id="form-criar" class="form-criar" novalidate>
+          <label class="field">
+            <span class="field__label">Nome da tarefa</span>
+            <input
+              id="input-nome"
+              name="nome"
+              type="text"
+              class="field__input"
+              autocomplete="off"
+              maxlength="200"
+              required
+              placeholder="Ex.: revisar relatório"
+            />
+          </label>
+          <p id="msg-criar" class="feedback" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn--primary">Criar tarefa</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="lista-titulo">
+        <div class="panel__head">
+          <h2 id="lista-titulo" class="panel__title">Suas tarefas</h2>
+          <p id="lista-vazia" class="empty-state" hidden>Nenhuma tarefa cadastrada ainda.</p>
+        </div>
+        <ul id="lista-tarefas" class="task-list" aria-label="Lista de tarefas"></ul>
+      </section>
+    </main>
+
+    <dialog id="dialog-detalhe" class="dialog" aria-labelledby="dialog-titulo">
+      <div class="dialog__surface">
+        <header class="dialog__header">
+          <h2 id="dialog-titulo" class="dialog__title">Detalhe da tarefa</h2>
+          <button type="button" id="dialog-fechar" class="dialog__close" aria-label="Fechar">×</button>
+        </header>
+        <div class="dialog__body">
+          <dl class="task-meta">
+            <div><dt>Nome</dt><dd id="det-nome"></dd></div>
+            <div><dt>Status</dt><dd id="det-status"></dd></div>
+            <div><dt>Criada em</dt><dd id="det-data"></dd></div>
+          </dl>
+          <div class="dialog__actions" role="group" aria-label="Ações da tarefa">
+            <button type="button" class="btn btn--secondary" id="btn-renomear">Alterar nome</button>
+            <button type="button" class="btn btn--secondary" id="btn-status">Alterar status</button>
+            <button type="button" class="btn btn--danger" id="btn-excluir">Excluir</button>
+          </div>
+          <div id="painel-renomear" class="subpanel" hidden>
+            <label class="field">
+              <span class="field__label">Novo nome</span>
+              <input id="input-novo-nome" type="text" class="field__input" maxlength="200" />
+            </label>
+            <div class="subpanel__row">
+              <button type="button" class="btn btn--primary btn--sm" id="btn-salvar-nome">Salvar</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-cancelar-nome">Cancelar</button>
+            </div>
+          </div>
+          <div id="painel-status" class="subpanel" hidden>
+            <p class="subpanel__hint">Escolha o novo status:</p>
+            <div id="grupo-status" class="status-options"></div>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-cancelar-status">Cancelar</button>
+          </div>
+          <p id="msg-dialog" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <footer class="dialog__footer">
+          <button type="button" class="btn btn--ghost" id="btn-voltar-lista">Voltar à lista</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
