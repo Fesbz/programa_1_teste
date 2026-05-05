@@ -1,12 +1,22 @@
 [
   {
-    "name": "Estudar JavaScript",
+    "name": "Estudar JS",
     "status": "Em andamento",
-    "createdAt": "2026-04-29T19:17:22.421Z"
+    "createdAt": "2026-05-04T13:21:09.587Z"
   },
   {
     "name": "Estudar TypeScript",
     "status": "Em andamento",
     "createdAt": "2026-05-04T19:08:39.983Z"
+  },
+  {
+    "name": "Aprender utilizar cursor",
+    "status": "Em andamento",
+    "createdAt": "2026-05-04T13:21:36.962Z"
+  },
+  {
+    "name": "Estudar Type Script",
+    "status": "Em andamento",
+    "createdAt": "2026-05-04T13:57:06.814Z"
   }
 ]
