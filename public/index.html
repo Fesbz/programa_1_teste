@@ -68,6 +68,20 @@
         </div>
         <ul id="lista-tarefas" class="task-list" aria-label="Lista de tarefas"></ul>
       </section>
+
+      <section class="panel panel--notes" aria-labelledby="anotacoes-titulo">
+        <div class="panel__head notes-panel__head">
+          <h2 id="anotacoes-titulo" class="panel__title">Anotações</h2>
+          <button type="button" id="btn-nova-anotacao" class="btn btn--secondary btn--sm">
+            Nova anotação
+          </button>
+        </div>
+        <p id="msg-anotacoes" class="feedback" role="status" aria-live="polite"></p>
+        <div id="board-anotacoes" class="notes-board" aria-label="Área das anotações"></div>
+        <p id="anotacoes-vazias" class="empty-state notes-empty" hidden>
+          Nenhuma anotação ainda. Clique em Nova anotação para incluir uma.
+        </p>
+      </section>
     </main>
 
     <dialog id="dialog-detalhe" class="dialog" aria-labelledby="dialog-titulo">
