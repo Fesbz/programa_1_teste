@@ -197,6 +197,10 @@ body {
     align-items: start;
     gap: 1.5rem;
   }
+
+  .panel--notes {
+    grid-column: 1 / -1;
+  }
 }
 
 .panel {
@@ -618,4 +622,116 @@ body {
 .toast--visible {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Anotações
+--------------------------------------------------------------------------- */
+.panel--notes {
+  border-color: rgb(29 46 84 / 0.28);
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfd 55%, #f4f7fc 100%);
+}
+
+.panel--notes .feedback {
+  min-height: 0;
+}
+
+.notes-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.notes-panel__head .panel__title {
+  margin: 0;
+}
+
+.notes-empty {
+  margin: 0.5rem 0 0;
+}
+
+.notes-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.85rem;
+  padding: 1rem;
+  min-height: 12.5rem;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #f1f5f9 0%, #e8edf5 40%, #f8fafc 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+}
+
+.note-square {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0.55rem 0.6rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgb(29 46 84 / 0.08);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.note-square:focus-within {
+  border-color: rgb(29 46 84 / 0.45);
+  box-shadow: 0 4px 14px rgb(29 46 84 / 0.12), inset 0 0 0 1px rgb(227 66 52 / 0.15);
+}
+
+.note-square__input {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0.35rem 0.4rem;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: inherit;
+  background: rgb(255 255 255 / 0.85);
+  resize: none;
+}
+
+.note-square__input:focus {
+  outline: none;
+  background: #fff;
+}
+
+.note-square__input::placeholder {
+  color: rgb(82 99 128 / 0.65);
+}
+
+.note-square__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.btn--note-remove {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn--note-remove:hover {
+  color: #9f1f18;
+  background: var(--brand-red-soft);
+}
+
+.btn--note-remove:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }

@@ -30,13 +30,113 @@ const els = {
   btnCancelarStatus: document.getElementById("btn-cancelar-status"),
   msgDialog: document.getElementById("msg-dialog"),
   toast: document.getElementById("toast"),
+  boardAnotacoes: document.getElementById("board-anotacoes"),
+  btnNovaAnotacao: document.getElementById("btn-nova-anotacao"),
+  msgAnotacoes: document.getElementById("msg-anotacoes"),
+  anotacoesVazias: document.getElementById("anotacoes-vazias"),
 };
 
 /** @type {Array<{ name: string, status: string, createdAt: string }>} */
 let tasksCache = [];
 
+/** @type {Array<{ id: string, text: string }>} */
+let notesCache = [];
+
+/** @type {ReturnType<typeof setTimeout> | null} */
+let notesSaveTimer = null;
+
 /** @type {string | null} */
 let selectedName = null;
+
+async function fetchNotes() {
+  const res = await fetch("/api/notes");
+  if (!res.ok) throw new Error("Falha ao carregar anotações");
+  return res.json();
+}
+
+async function persistNotes(arr) {
+  const res = await fetch("/api/notes", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(arr),
+  });
+  if (!res.ok) {
+    let msg = "Não foi possível salvar as anotações";
+    try {
+      const j = await res.json();
+      if (j.error) msg = j.error;
+    } catch {
+      /* ignore */
+    }
+    throw new Error(msg);
+  }
+}
+
+function cancelScheduledNotesSave() {
+  if (notesSaveTimer) {
+    clearTimeout(notesSaveTimer);
+    notesSaveTimer = null;
+  }
+}
+
+function schedulePersistNotes() {
+  cancelScheduledNotesSave();
+  notesSaveTimer = setTimeout(async () => {
+    notesSaveTimer = null;
+    try {
+      await persistNotes(notesCache);
+      setFeedback(els.msgAnotacoes, "", null);
+    } catch (err) {
+      setFeedback(els.msgAnotacoes, err.message || "Erro ao salvar anotações.", "error");
+    }
+  }, 580);
+}
+
+function sanitizeNotesLoaded(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((n) => n && typeof n.id === "string" && typeof n.text === "string")
+    .map((n) => ({
+      id: n.id.trim() || crypto.randomUUID(),
+      text: String(n.text),
+    }));
+}
+
+function renderNotesBoard() {
+  const empty = notesCache.length === 0;
+  els.anotacoesVazias.hidden = !empty;
+  els.boardAnotacoes.innerHTML = "";
+
+  if (empty) return;
+
+  const frag = document.createDocumentFragment();
+  for (const n of notesCache) {
+    const card = document.createElement("article");
+    card.className = "note-square";
+    card.dataset.noteId = n.id;
+
+    const textarea = document.createElement("textarea");
+    textarea.className = "note-square__input";
+    textarea.value = n.text;
+    textarea.placeholder = "Escreva aqui…";
+    textarea.maxLength = 8000;
+    textarea.setAttribute("aria-label", "Texto da anotação");
+
+    const row = document.createElement("div");
+    row.className = "note-square__actions";
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "btn--note-remove";
+    removeBtn.setAttribute("data-remove-note", "");
+    removeBtn.textContent = "Remover";
+
+    row.append(removeBtn);
+    card.append(textarea, row);
+    frag.append(card);
+  }
+  els.boardAnotacoes.append(frag);
+}
 
 async function fetchTasks() {
   const res = await fetch("/api/tasks");
@@ -356,6 +456,46 @@ els.btnExcluir.addEventListener("click", async () => {
   }
 });
 
+els.boardAnotacoes.addEventListener("input", (e) => {
+  const ta = e.target;
+  if (!(ta instanceof HTMLTextAreaElement) || !ta.classList.contains("note-square__input")) return;
+  const card = ta.closest("[data-note-id]");
+  if (!card?.dataset.noteId) return;
+  const note = notesCache.find((n) => n.id === card.dataset.noteId);
+  if (note) note.text = ta.value;
+  schedulePersistNotes();
+});
+
+els.boardAnotacoes.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-remove-note]");
+  if (!btn) return;
+  const card = btn.closest("[data-note-id]");
+  if (!card?.dataset.noteId) return;
+  const id = card.dataset.noteId;
+
+  const prev = notesCache.map((n) => ({ ...n }));
+  notesCache = notesCache.filter((n) => n.id !== id);
+  renderNotesBoard();
+
+  try {
+    await persistNotes(notesCache);
+    setFeedback(els.msgAnotacoes, "", null);
+    cancelScheduledNotesSave();
+  } catch (err) {
+    notesCache = prev;
+    renderNotesBoard();
+    setFeedback(els.msgAnotacoes, err.message || "Erro ao salvar anotações.", "error");
+  }
+});
+
+els.btnNovaAnotacao.addEventListener("click", () => {
+  notesCache.push({ id: crypto.randomUUID(), text: "" });
+  renderNotesBoard();
+  const lastInput = els.boardAnotacoes.querySelector(".note-square:last-child .note-square__input");
+  lastInput?.focus();
+  schedulePersistNotes();
+});
+
 async function init() {
   try {
     tasksCache = await fetchTasks();
@@ -369,6 +509,14 @@ async function init() {
     setFeedback(els.msgCriar, "Não foi possível carregar as tarefas. Verifique o servidor.", "error");
   }
   renderList();
+
+  try {
+    notesCache = sanitizeNotesLoaded(await fetchNotes());
+  } catch {
+    notesCache = [];
+    setFeedback(els.msgAnotacoes, "Não foi possível carregar as anotações. Verifique o servidor.", "error");
+  }
+  renderNotesBoard();
 }
 
 init();
